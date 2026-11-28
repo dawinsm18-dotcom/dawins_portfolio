@@ -7,14 +7,14 @@ gsap.registerPlugin(ScrollTrigger);
 const expertiseData = [
   {
     number: "01",
-    title: "Frontend Development",
+    title: "frontend development",
     text: "Crafting responsive, high-fidelity user interfaces with React, modern JavaScript, Tailwind CSS, and buttery smooth GSAP motion interactions.",
     tag: "UI / UX & INTERACTION",
     gradient: "from-[#1f0a0c] via-[#121212] to-[#0a0a0a]"
   },
   {
     number: "02",
-    title: "Backend Development",
+    title: "backend development",
     text: "Architecting secure REST APIs, enterprise authentication pipelines, and scalable database schemas across PostgreSQL and MongoDB.",
     tag: "API & ARCHITECTURE",
     gradient: "from-[#1a0809] via-[#111111] to-[#090909]"

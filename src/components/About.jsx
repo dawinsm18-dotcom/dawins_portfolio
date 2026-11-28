@@ -77,9 +77,9 @@ const About = () => {
             <span>ABOUT THE ENGINEER</span>
           </div>
           <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white">
-            EPISODE SYNOPSIS <br />
+            INTRODUCTION TO  <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-600 to-red-700 drop-shadow-[0_0_30px_rgba(229,9,20,0.4)]">
-              ORIGIN & VISION.
+              Rollno 16.
             </span>
           </h2>
         </div>
@@ -107,11 +107,9 @@ const About = () => {
             <div className="space-y-5 relative z-10">
               <h3 className="text-xs font-mono uppercase tracking-widest text-red-500 font-bold">Cast & Background</h3>
               <p className="text-lg md:text-xl font-medium text-white/90 leading-relaxed">
-                I am <span className="text-white font-bold drop-shadow">Dasari Venkata Ratna Sri Sushmita</span>, a B.Tech student in Artificial Intelligence and Machine Learning at Aditya Engineering College.
+                I am <span className="text-white font-bold drop-shadow">Bex</span> , a B.Tech Information Technology student at -St.Xavier's catholic college of engineering ,Chunkankadai.
               </p>
-              <p className="text-sm md:text-base text-white/60 font-light leading-relaxed">
-                My technical narrative bridges rigorous algorithmic problem-solving with full-stack software architecture, translating complex backend logic into seamless, high-performance interfaces.
-              </p>
+              
             </div>
             
             <div className="pt-8 flex flex-wrap gap-2 relative z-10">
@@ -143,15 +141,15 @@ const About = () => {
               <ul className="space-y-3.5 text-sm text-white/80 font-light">
                 <li className="flex items-start gap-2.5">
                   <span className="text-red-500 font-bold">&#8250;</span>
-                  <span>National Semi-Finalist in <strong className="text-white">Flipkart GRiD 7.0</strong> competition.</span>
+                  <span>Attended <strong className="text-white">MSME</strong>hackathon.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-red-500 font-bold">&#8250;</span>
-                  <span>Member of the elite <strong className="text-white">AlgoUniversity Tech Fellowship</strong> for advanced data structures.</span>
+                  <span>Member of  <strong className="text-white">CyberSecurity </strong> Proffessional Cell</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-red-500 font-bold">&#8250;</span>
-                  <span>Certified <strong className="text-white">GitHub Foundations</strong> & <strong className="text-white">AWS Certified AI Practitioner</strong>.</span>
+                  <span>Certified <strong className="text-white">GitHub & Command Line Tools</strong> & <strong className="text-white"> Practitioner</strong>.</span>
                 </li>
               </ul>
             </div>
