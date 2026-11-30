@@ -13,6 +13,10 @@ const Contact = () => {
     permission: false
   });
 
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"]
@@ -31,19 +35,69 @@ const Contact = () => {
   };
 
   // Handle form submission logic
-  const handleSubmit = (e) => {
-    e.preventDefault();
 
-    if (!formData.permission) {
-      alert("Please accept the contact permission checkbox.");
-      return;
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (!formData.permission) {
+    alert("Please accept the contact permission checkbox.");
+    return;
+  }
+
+  try {
+    setLoading(true);
+    setStatus("");
+
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/contact`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+
+    // Read response as text first
+    const responseText = await response.text();
+
+    // Safely parse JSON
+    let result = {};
+
+    if (responseText) {
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          "Server returned an invalid response. Please try again."
+        );
+      }
     }
 
-    console.log("Form Data Submitted Successfully:", formData);
-    alert(`Thanks ${formData.firstName}! Message captured successfully.`);
-    
-    setFormData({ firstName: '', lastName: '', email: '', message: '', permission: false });
-  };
+    if (!response.ok) {
+      throw new Error(result.message || "Failed to send message.");
+    }
+
+    setStatus(result.message || "Message sent successfully!");
+
+    setFormData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      message: "",
+      permission: false,
+    });
+
+  } catch (error) {
+    console.error("Contact form error:", error);
+    setStatus(error.message || "Failed to send message.");
+  } finally {
+    setLoading(false);
+  }
+};
+
+
 
   return (
     <section ref={ref} id="contact" className="bg-[#0b0b0b] w-full min-h-screen relative overflow-hidden flex items-end pt-32 pb-0 border-t border-white/10 select-none">
@@ -168,19 +222,25 @@ const Contact = () => {
                     Ready to start a project or collaboration? Send a direct signal.
                   </p>
                   
-                  <button 
-                    type="submit" 
-                    className="px-8 py-3.5 rounded bg-red-600 text-white font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 hover:bg-red-700 transition-all duration-300 group whitespace-nowrap shadow-[0_0_20px_rgba(229,9,20,0.6)] hover:scale-105"
-                  >
-                    Send Message
-                    <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </button>
+                 <button
+                    type="submit"
+                    disabled={loading}
+                    className="px-8 py-3.5 rounded bg-red-600 text-white
+                    font-bold uppercase tracking-widest text-xs
+                    flex items-center justify-center gap-3
+                    hover:bg-red-700 transition-all duration-300
+                    disabled:opacity-50 disabled:cursor-not-allowed">
+                    {loading ? "Sending..." : "Send Message"}
+                </button>
                 </div>
               </div>
             </div>
-          </form>
+          </form>{status && (
+  <p className="mt-4 text-sm text-white/80" role="status">
+    {status}
+  </p>
+)}
+
 
         </motion.div>
       </div>
